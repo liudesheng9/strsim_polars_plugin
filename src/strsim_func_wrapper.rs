@@ -202,12 +202,12 @@ mod arrow {
 }
 
 #[polars_expr(output_type=Int64)]
-fn damerau_levenshtein(inputs: &[Series], context: CallerContext) -> PolarsResult<Series> {
+pub fn damerau_levenshtein(inputs: &[Series], context: CallerContext) -> PolarsResult<Series> {
     parallel_apply::<_, Int64Type>(inputs, context, native_damerau_levenshtein)
 }
 
 #[polars_expr(output_type=Float64)]
-fn normalized_damerau_levenshtein(
+pub fn normalized_damerau_levenshtein(
     inputs: &[Series],
     context: CallerContext,
 ) -> PolarsResult<Series> {
@@ -215,12 +215,15 @@ fn normalized_damerau_levenshtein(
 }
 
 #[polars_expr(output_type=Int64)]
-fn partial_damerau_levenshtein(inputs: &[Series], context: CallerContext) -> PolarsResult<Series> {
+pub fn partial_damerau_levenshtein(
+    inputs: &[Series],
+    context: CallerContext,
+) -> PolarsResult<Series> {
     parallel_apply::<_, Int64Type>(inputs, context, native_partial_damerau_levenshtein)
 }
 
 #[polars_expr(output_type=Float64)]
-fn partial_normalized_damerau_levenshtein(
+pub fn partial_normalized_damerau_levenshtein(
     inputs: &[Series],
     context: CallerContext,
 ) -> PolarsResult<Series> {
@@ -232,7 +235,7 @@ fn partial_normalized_damerau_levenshtein(
 }
 
 #[polars_expr(output_type=Float64)]
-fn geometric_weighted_damerau_levenshtein(
+pub fn geometric_weighted_damerau_levenshtein(
     inputs: &[Series],
     context: CallerContext,
     kwargs: WeightedDLKwargs,
@@ -241,7 +244,7 @@ fn geometric_weighted_damerau_levenshtein(
 }
 
 #[polars_expr(output_type=Float64)]
-fn geometric_weighted_damerau_levenshtein_bywords(
+pub fn geometric_weighted_damerau_levenshtein_bywords(
     inputs: &[Series],
     context: CallerContext,
     kwargs: WeightedDLByWordsKwargs,
