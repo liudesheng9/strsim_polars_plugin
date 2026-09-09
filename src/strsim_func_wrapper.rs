@@ -1,7 +1,6 @@
 use crate::apply_utils::parallel_apply;
-use crate::weighted_DL;
+use crate::weighted_dl;
 use polars::prelude::*;
-use polars_core::datatypes::{Float64Type, Int64Type};
 use pyo3_polars::derive::polars_expr;
 use pyo3_polars::derive::CallerContext;
 
@@ -15,6 +14,9 @@ pub(super) fn native_normalized_damerau_levenshtein(a: &str, b: &str) -> f64 {
     let count_a = a.chars().count();
     let count_b = b.chars().count();
 
+    if count_a == 0 && count_b == 0 {
+        return 1.0;
+    }
     if count_a == 0 || count_b == 0 {
         return 0.0;
     }
@@ -58,12 +60,12 @@ pub(super) fn native_geometric_weighted_damerau_levenshtein(
     weighted_geometric_ratio: f64,
     normalized: bool,
 ) -> f64 {
-    weighted_DL::normalized_descending_weighted_damerau_levenshtein(
+    weighted_dl::normalized_descending_weighted_damerau_levenshtein(
         a,
         b,
         weighted_geometric_ratio,
         normalized,
-    ) as f64
+    )
 }
 
 pub(super) fn native_geometric_weighted_damerau_levenshtein_bywords(
@@ -74,11 +76,11 @@ pub(super) fn native_geometric_weighted_damerau_levenshtein_bywords(
     agg: &str,
 ) -> f64 {
     let agg_method = match agg {
-        "max" => weighted_DL::ByWordsAggregation::Max,
-        "min" => weighted_DL::ByWordsAggregation::Min,
-        _ => weighted_DL::ByWordsAggregation::Mean,
+        "max" => weighted_dl::ByWordsAggregation::Max,
+        "min" => weighted_dl::ByWordsAggregation::Min,
+        _ => weighted_dl::ByWordsAggregation::Mean,
     };
-    weighted_DL::normalized_descending_weighted_damerau_levenshtein_bywords(
+    weighted_dl::normalized_descending_weighted_damerau_levenshtein_bywords(
         a,
         b,
         weighted_geometric_ratio,
@@ -142,6 +144,9 @@ pub(super) fn native_partial_normalized_damerau_levenshtein(a: &str, b: &str) ->
     let count_a = a.chars().count();
     let count_b = b.chars().count();
 
+    if count_a == 0 && count_b == 0 {
+        return 1.0;
+    }
     if count_a == 0 || count_b == 0 {
         return 0.0;
     }
@@ -194,11 +199,6 @@ pub(super) fn parallel_apply_gwdl_bywords(
             &agg,
         )
     })
-}
-
-// Workaround for arrow::ffi module resolution issue
-mod arrow {
-    pub use polars_arrow::ffi;
 }
 
 #[polars_expr(output_type=Int64)]

@@ -182,6 +182,9 @@ pub fn normalized_descending_weighted_damerau_levenshtein(
     let b_chars: Vec<char> = b.chars().collect();
 
     let max_len = a_chars.len().max(b_chars.len());
+    if max_len == 0 {
+        return 0.0;
+    }
     let shared_weights = normalized_geometric_descending_weights(max_len, k);
     let weight_a = shared_weights[0..a_chars.len()].to_vec();
     let weight_b = shared_weights[0..b_chars.len()].to_vec();
